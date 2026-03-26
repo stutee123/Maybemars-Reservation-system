@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import StudioMMWebsite from './StudioMMWebsite';
+import MaybeMarsMenu from './MaybeMarsMenu';
+import EventsPage from './EventsPage';
+import MaybeMarsReservation from './Reservation';
+import MaybeMarsContact from './Contact';
+import StaffDashboard from './StaffDashboard';
 
-function App() {
+
+
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<StudioMMWebsite />} />
+        <Route path="/menu" element={<MaybeMarsMenu />} />
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/reservation" element={<MaybeMarsReservation />} />
+        <Route path="/contact" element={<MaybeMarsContact />} />
+        <Route path="/staff" element={<StaffDashboard />} />
+      </Routes>
+    </Router>
   );
-}
+};
 
 export default App;
+
