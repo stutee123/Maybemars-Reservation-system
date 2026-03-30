@@ -1,0 +1,110 @@
+name: MaybeMars CI/CD Pipeline
+
+# ─────────────────────────────────────────
+# TRIGGER: runs automatically when you
+# push code to main branch
+# ─────────────────────────────────────────
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+
+  # ─────────────────────────────────────────
+  # JOB 1: TEST  REACT FRONTEND
+  # - installs packages
+  # - runs App.test.js
+  # - builds the app
+  # ─────────────────────────────────────────
+  frontend-tests:
+    name: Test Frontend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run React tests
+        run: npm test -- --watchAll=false
+        env:
+          CI: true
+
+      - name: Build app
+        run: npm run build
+        env:
+          CI: false
+
+  # ─────────────────────────────────────────
+  # JOB 2: TEST EXPRESS BACKEND
+  # - goes into server folder
+  # - installs packages
+  # - runs the test script
+  # ─────────────────────────────────────────
+  backend-tests:
+    name: Test Backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install backend dependencies
+        run: cd server && npm install
+
+      - name: Run backend tests
+        run: cd server && npm test
+
+  # ─────────────────────────────────────────
+  # JOB 3: DEPLOY TO GITHUB PAGES
+  # - only runs if BOTH jobs above pass ✅
+  # - only runs when pushing to main
+  # - builds and deploys your React app live
+  # ─────────────────────────────────────────
+  deploy:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    needs: [frontend-tests, backend-tests]
+    if: github.ref == 'refs/heads/main'
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build app
+        run: npm run build
+        env:
+          CI: false
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build
