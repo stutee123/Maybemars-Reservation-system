@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/Maybemars-Reservation-system/static/css/main.e6c13ad2.css",
+    "main.js": "/Maybemars-Reservation-system/static/js/main.2d56f1b5.js",
+    "static/js/453.cbdafd47.chunk.js": "/Maybemars-Reservation-system/static/js/453.cbdafd47.chunk.js",
+    "index.html": "/Maybemars-Reservation-system/index.html",
+    "main.e6c13ad2.css.map": "/Maybemars-Reservation-system/static/css/main.e6c13ad2.css.map",
+    "main.2d56f1b5.js.map": "/Maybemars-Reservation-system/static/js/main.2d56f1b5.js.map",
+    "453.cbdafd47.chunk.js.map": "/Maybemars-Reservation-system/static/js/453.cbdafd47.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e6c13ad2.css",
+    "static/js/main.2d56f1b5.js"
+  ]
+}
